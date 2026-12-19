@@ -1,7 +1,8 @@
+import os
 import cv2
 
 # 把以前括号里的 0，换成树莓派的直播网址
-cap = cv2.VideoCapture("http://192.168.137.2:8000")
+cap = cv2.VideoCapture(os.environ["PI_STREAM_URL"])
 
 while True:
     ret, frame = cap.read()

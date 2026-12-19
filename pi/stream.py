@@ -39,7 +39,7 @@ class StreamHandler(BaseHTTPRequestHandler):
                 break
 
 
-print("直播已启动，请在 Windows 浏览器打开: http://192.168.137.2:8000")
+print("直播已启动，请在 Windows 浏览器打开: http://<树莓派IP>:8000")
 print("按 Ctrl + C 可停止")
 try:
     HTTPServer(("0.0.0.0", 8000), StreamHandler).serve_forever()

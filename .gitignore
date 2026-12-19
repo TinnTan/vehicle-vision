@@ -2,3 +2,8 @@ __pycache__/
 *.py[cod]
 *.swp
 .DS_Store
+
+captures/
+/*.jpg
+*.pt
+.env
