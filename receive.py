@@ -19,7 +19,7 @@ while True:
     # 3. 弹出窗口显示画面
     cv2.imshow("pi to windows", show)
 
-    # 4. 刷新画面（等 1 毫秒）；按键盘上的 q 键退出
+    # 4. 刷新画面（等 1 毫秒）；按键盘上的 x 键退出
     if cv2.waitKey(1) == ord("x"):
         break
 

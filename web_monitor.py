@@ -153,7 +153,7 @@ def capture_loop():
 
 
 def process_loop():
-    """后台线程取最新帧做可选 AI 识别与 JPEG 压缩，供网页零积压读取。"""
+    """后台线程取最新帧做可选 AI 识别与 JPEG 压缩，供网页读取最新结果。"""
     model = YOLO(MODEL_PATH)
     last_seq = 0
     last_save = 0.0
@@ -192,7 +192,7 @@ def process_loop():
 
         t0 = time.perf_counter()
         work_frame = frame
-        vehicle_summary = "原画转发中（未开 AI）"
+        vehicle_summary = "预览转码中（未开 AI）"
 
         if ai_enabled:
             results = model.predict(work_frame, classes=[2, 3, 5, 7], imgsz=imgsz, verbose=False)
@@ -281,7 +281,7 @@ HTML_PAGE = """<!doctype html>
   <div class="card video-box">
     <img id="stream" src="/video" alt="实时画面">
     <div class="controls">
-      <button onclick="setCfg('ai=0')" id="btn-raw">原画转发 (无 AI)</button>
+      <button onclick="setCfg('ai=0')" id="btn-raw">预览转码 (无 AI)</button>
       <button onclick="setCfg('ai=1&imgsz=320')" id="btn-320">AI imgsz=320</button>
       <button onclick="setCfg('ai=1&imgsz=480')" id="btn-480">AI imgsz=480</button>
       <button onclick="setCfg('ai=1&imgsz=640')" id="btn-640">AI imgsz=640</button>
@@ -292,16 +292,16 @@ HTML_PAGE = """<!doctype html>
 
   <div class="card">
     <div class="grid">
-      <div class="metric"><div class="k">树莓派接入帧率</div><div class="v" id="rx_fps">-</div></div>
-      <div class="metric"><div class="k">处理+编码耗时</div><div class="v" id="ai_ms">-</div></div>
-      <div class="metric"><div class="k">网页实际输出帧率</div><div class="v" id="web_fps">-</div></div>
-      <div class="metric"><div class="k">单帧体积 / 带宽</div><div class="v" id="bw">-</div></div>
+      <div class="metric"><div class="k">电脑接收帧率</div><div class="v" id="rx_fps">-</div></div>
+      <div class="metric"><div class="k">最近一帧处理与编码耗时</div><div class="v" id="ai_ms">-</div></div>
+      <div class="metric"><div class="k">服务器生成帧率</div><div class="v" id="web_fps">-</div></div>
+      <div class="metric"><div class="k">单帧体积 / JPEG 码率</div><div class="v" id="bw">-</div></div>
     </div>
     <p style="margin:10px 0 0; font-size:13px; color:#cbd5e1;">当前识别：<strong id="last_vehicle">-</strong></p>
   </div>
 
   <div class="card">
-    <h2 style="font-size:15px; margin:0 0 10px;">最近抓拍记录（5 秒防重复冷却）</h2>
+    <h2 style="font-size:15px; margin:0 0 10px;">最近抓拍记录（全局冷却 5 秒）</h2>
     <div class="records" id="records"></div>
   </div>
 </div>
@@ -319,7 +319,7 @@ async function refreshStats() {
     document.getElementById('rx_fps').textContent = d.rx_fps + ' FPS';
     document.getElementById('ai_ms').textContent = d.ai_ms + ' ms';
     document.getElementById('web_fps').textContent = d.web_fps + ' FPS';
-    document.getElementById('bw').textContent = d.frame_kb + ' KB / ' + d.mbps + ' Mbps';
+    document.getElementById('bw').textContent = d.frame_kb + ' KiB / ' + d.mbps + ' Mbps';
     document.getElementById('last_vehicle').textContent = d.last_vehicle;
 
     ['btn-raw','btn-320','btn-480','btn-640'].forEach(id => document.getElementById(id).classList.remove('active'));

@@ -1,4 +1,5 @@
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from std_msgs.msg import String
 from datetime import datetime
 
@@ -15,8 +16,8 @@ node.create_subscription(String, "/vehicle_event", on_car, 10)
 print("记账本已启动，正在等待车辆消息...")
 try:
     rclpy.spin(node)
-except KeyboardInterrupt:
+except (KeyboardInterrupt, ExternalShutdownException):
     pass
-
-node.destroy_node()
-rclpy.shutdown()
+finally:
+    node.destroy_node()
+    rclpy.try_shutdown()

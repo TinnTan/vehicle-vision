@@ -7,3 +7,18 @@ captures/
 /*.jpg
 *.pt
 .env
+
+# Local models, camera output and credentials
+.venv/
+*.onnx
+*.onnx.data
+*.engine
+*.rknn
+images/
+pi/*.jpg
+*.mjpg
+*.mjpeg
+*.mp4
+*.avi
+.env.*
+!.env.example
